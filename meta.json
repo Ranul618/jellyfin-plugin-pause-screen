@@ -1,0 +1,12 @@
+{
+  "guid": "7c1b0f6e-5a2d-4e8b-9f43-2d6a1c9b8e51",
+  "name": "Pause Screen",
+  "description": "Shows movie and episode details while playback is paused.",
+  "overview": "Pause screen for the web player",
+  "owner": "local",
+  "category": "General",
+  "version": "1.0.0.0",
+  "status": "Active",
+  "autoUpdate": false,
+  "imagePath": "logo.png"
+}
