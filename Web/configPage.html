@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head><title>Pause Screen</title></head>
+<body>
+<div id="pauseScreenConfigPage" data-role="page" class="page type-interior pluginConfigurationPage"
+     data-require="emby-input,emby-button,emby-select,emby-checkbox">
+  <div data-role="content">
+    <div class="content-primary">
+      <h2>Pause Screen</h2>
+      <p>Defaults for everyone. Users can change their own from the button in the video player.</p>
+      <form id="pauseScreenForm">
+        <label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" id="Enabled" /><span>Show pause screen</span></label>
+        <div class="inputContainer"><input is="emby-input" type="number" id="DelaySeconds" min="0.5" max="600" step="0.5" label="Appear after (seconds)" /></div>
+        <div class="selectContainer">
+          <select is="emby-select" id="Position" label="Position">
+            <option value="top-left">Top left</option><option value="top-center">Top center</option><option value="top-right">Top right</option>
+            <option value="middle-left">Middle left</option><option value="middle-center">Middle center</option><option value="middle-right">Middle right</option>
+            <option value="bottom-left">Bottom left</option><option value="bottom-center">Bottom center</option><option value="bottom-right">Bottom right</option>
+          </select>
+        </div>
+        <div class="selectContainer">
+          <select is="emby-select" id="Effect" label="How it disappears">
+            <option value="fade">Fade out</option><option value="slide-left">Slide left</option><option value="slide-right">Slide right</option>
+            <option value="slide-up">Slide up</option><option value="slide-down">Slide down</option><option value="zoom">Zoom out</option>
+            <option value="none">Disappear instantly</option>
+          </select>
+        </div>
+        <div class="inputContainer"><input is="emby-input" type="number" id="EffectMilliseconds" min="0" max="3000" step="50" label="Disappear speed (ms)" /></div>
+        <div class="inputContainer"><input is="emby-input" type="number" id="DimPercent" min="0" max="95" step="5" label="Darken video (%)" /></div>
+        <label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" id="HideControls" /><span>Hide player controls while shown</span></label>
+        <label class="checkboxContainer"><input is="emby-checkbox" type="checkbox" id="ReturnAfterInput" /><span>Come back if still paused and idle</span></label>
+        <button is="emby-button" type="submit" class="raised button-submit block"><span>Save</span></button>
+      </form>
+    </div>
+  </div>
+  <script type="text/javascript">
+    (function () {
+      var id = '7c1b0f6e-5a2d-4e8b-9f43-2d6a1c9b8e51';
+      var page = document.querySelector('#pauseScreenConfigPage');
+      var checks = ['Enabled', 'HideControls', 'ReturnAfterInput'];
+      var numbers = ['DelaySeconds', 'EffectMilliseconds', 'DimPercent'];
+      var texts = ['Position', 'Effect'];
+      function field(name) { return page.querySelector('#' + name); }
+      page.addEventListener('pageshow', function () {
+        Dashboard.showLoadingMsg();
+        ApiClient.getPluginConfiguration(id).then(function (config) {
+          checks.forEach(function (n) { field(n).checked = config[n]; });
+          numbers.concat(texts).forEach(function (n) { field(n).value = config[n]; });
+          Dashboard.hideLoadingMsg();
+        });
+      });
+      page.querySelector('#pauseScreenForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        Dashboard.showLoadingMsg();
+        ApiClient.getPluginConfiguration(id).then(function (config) {
+          checks.forEach(function (n) { config[n] = field(n).checked; });
+          numbers.forEach(function (n) { if (field(n).value !== '') config[n] = Number(field(n).value); });
+          config.EffectMilliseconds = Math.round(config.EffectMilliseconds);
+          config.DimPercent = Math.round(config.DimPercent);
+          texts.forEach(function (n) { config[n] = field(n).value; });
+          ApiClient.updatePluginConfiguration(id, config).then(Dashboard.processPluginConfigurationUpdateResult);
+        });
+      });
+    })();
+  </script>
+</div>
+</body>
+</html>
