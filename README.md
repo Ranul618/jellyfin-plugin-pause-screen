@@ -9,7 +9,8 @@ Shows the title logo, year, runtime, rating, age rating and description when a m
 Needs Jellyfin 12.
 
 1. Dashboard > Plugins > Repositories > add:
-   `https://raw.githubusercontent.com/YOUR-USERNAME/YOUR-REPOSITORY/main/manifest.json`
+   `https://raw.githubusercontent.com/Ranul618/jellyfin-plugin-pause-screen
+/main/manifest.json`
 2. Find **Pause Screen** in the plugin catalog and install it.
 3. Restart Jellyfin, then refresh the web page with Ctrl+F5.
 
