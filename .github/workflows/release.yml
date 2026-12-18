@@ -1,0 +1,49 @@
+# Actions tab > Release > Run workflow. Builds the plugin, publishes a release
+# and adds it to manifest.json, which is the repository link people add in Jellyfin.
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Plugin version, four numbers (higher than the last one)"
+        required: true
+        default: "1.0.0.0"
+      jellyfin:
+        description: "Oldest Jellyfin version to support"
+        required: true
+        default: "12.0.0"
+      changelog:
+        description: "What changed"
+        required: true
+        default: "First release"
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+      JELLYFIN: ${{ inputs.jellyfin }}
+      CHANGELOG: ${{ inputs.changelog }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+      - name: Build
+        run: >
+          dotnet build Jellyfin.Plugin.PauseScreen.csproj -c Release -o out
+          "-p:JellyfinVersion=$JELLYFIN" "-p:AssemblyVersion=$VERSION" "-p:FileVersion=$VERSION"
+      - name: Package
+        run: zip -j "pause-screen_$VERSION.zip" out/Jellyfin.Plugin.PauseScreen.dll images/logo.png
+      - name: Create release
+        run: gh release create "v$VERSION" "pause-screen_$VERSION.zip" --title "v$VERSION" --notes "$CHANGELOG"
+      - name: Update manifest
+        run: |
+          python3 update_manifest.py "pause-screen_$VERSION.zip"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "Release v$VERSION"
+          git push
