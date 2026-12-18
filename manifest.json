@@ -1,0 +1,21 @@
+[
+  {
+    "guid": "7c1b0f6e-5a2d-4e8b-9f43-2d6a1c9b8e51",
+    "name": "Pause Screen",
+    "description": "Shows movie and episode details while playback is paused.",
+    "overview": "Pause screen for the web player",
+    "category": "General",
+    "owner": "Ranul618",
+    "versions": [
+      {
+        "version": "1.0.0.0",
+        "changelog": "First release",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/Ranul618/jellyfin-plugin-pause-screen/releases/download/v1.0.0.0/pause-screen_1.0.0.0.zip",
+        "checksum": "4a1daa3179ce7dfd9b0763be74df29ab",
+        "timestamp": "2026-12-18T04:25:31Z"
+      }
+    ],
+    "imageUrl": "https://raw.githubusercontent.com/Ranul618/jellyfin-plugin-pause-screen/main/images/logo.png"
+  }
+]
